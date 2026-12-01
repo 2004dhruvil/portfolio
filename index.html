@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruvil Desai — Full-stack developer, Ahmedabad</title>
+<meta name="description" content="Dhruvil Desai builds full-stack web apps with Python, FastAPI, Django, React and MongoDB — including an AI that answers questions only from your own documents.">
+<meta name="theme-color" content="#100F0C">
+
+<!-- Share preview (WhatsApp / LinkedIn). After deploying, replace YOUR-SITE.vercel.app with your real address
+     and add a 1200x630 image at images/og.png -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dhruvil Desai — Full-stack developer">
+<meta property="og:description" content="Full-stack web apps with Python, FastAPI, Django, React and MongoDB.">
+<meta property="og:url" content="https://YOUR-SITE.vercel.app/">
+<meta property="og:image" content="https://YOUR-SITE.vercel.app/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dhruvil Desai — Full-stack developer">
+<meta name="twitter:description" content="Full-stack web apps with Python, FastAPI, Django, React and MongoDB.">
+<meta name="twitter:image" content="https://YOUR-SITE.vercel.app/images/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#100F0C;
+    --bg-2:#1A1814;
+    --bg-3:#24211B;
+    --cream:#F2EDE3;
+    --muted:#9A9486;
+    --dim:#5E5A50;
+    --line:#2E2B24;
+    --accent:#FF6B35;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --gutter:clamp(16px,4vw,48px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{background:var(--bg);color:var(--cream);font-family:var(--display);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--accent);color:var(--bg)}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter)}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .ph{font-style:normal;color:var(--accent);border:1px dashed var(--accent);padding:0 6px;border-radius:3px;background:rgba(255,107,53,.08)}
+
+  /* ---------- 3D point cloud (fixed behind hero + map) ---------- */
+  #cloud{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(70% 55% at 50% 115%,rgba(255,107,53,.38),rgba(160,62,24,.14) 45%,transparent 75%)}
+  main,footer{position:relative;z-index:1}
+
+  /* ---------- Nav ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  .nav.solid{background:var(--bg);border-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--mono);font-size:14px;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--muted);transition:color .2s}
+  .nav ul a:hover{color:var(--cream)}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(32px,6vh,64px)}
+  .hero .top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(16px,3vh,32px)}
+  .hero h1{font-size:clamp(64px,15vw,232px);font-weight:800;line-height:.84;letter-spacing:-.055em;font-variation-settings:"opsz" 96}
+  .hero h1 .line2{display:block;padding-left:clamp(0px,9vw,180px)}
+  .hero h1 .line2 em{font-style:normal;color:var(--accent)}
+  .hero-foot{margin-top:clamp(24px,4vh,48px);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+  .hero .role{font-size:clamp(20px,2.2vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .hero .role span{color:var(--muted);font-weight:400}
+  .hero .line{margin-top:12px;color:var(--muted);max-width:520px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:999px;text-decoration:none;
+    font-family:var(--mono);font-size:14px;font-weight:500;border:1px solid var(--cream);transition:background .25s,color .25s,border-color .25s;will-change:transform}
+  .btn.solid{background:var(--cream);color:var(--bg)}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{background:var(--cream);color:var(--bg)}
+  .btn .arr{display:inline-block;transition:transform .25s}
+  .btn:hover .arr{transform:translateX(4px) rotate(-45deg)}
+  .caption{margin-top:28px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .caption::before{content:"";width:24px;height:1px;background:var(--dim)}
+
+  /* ---------- Map (cloud becomes 4 clusters) ---------- */
+  .map{height:100svh;position:relative;display:flex;align-items:center}
+  .map h2{font-size:clamp(40px,6.5vw,104px);font-weight:800;line-height:.92;letter-spacing:-.045em;max-width:9ch;position:relative;z-index:2}
+  .map h2 em{font-style:normal;color:var(--accent)}
+  .map p{margin-top:20px;color:var(--muted);max-width:380px;position:relative;z-index:2}
+  .tag{position:fixed;left:0;top:0;z-index:2;pointer-events:none;opacity:0;font-family:var(--mono);font-size:12px;white-space:nowrap;
+    padding:6px 10px;border:1px solid var(--accent);color:var(--cream);background:var(--bg);border-radius:999px;transform:translate(-50%,-50%)}
+  .tag b{color:var(--accent);font-weight:500;margin-right:6px}
+
+  /* ---------- Work ---------- */
+  .work{background:var(--bg);position:relative;overflow:hidden;padding:clamp(72px,10vw,120px) 0}
+  .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,5vw,56px)}
+  .work-head h2{font-size:clamp(40px,6vw,88px);font-weight:800;letter-spacing:-.045em;line-height:.9}
+  .counter{font-family:var(--mono);font-size:14px;color:var(--muted)}
+  .counter b{color:var(--cream);font-weight:500}
+  .track{display:grid;gap:clamp(64px,10vw,112px);padding:0 var(--gutter);max-width:1320px;margin:0 auto}
+  .card{display:grid;gap:28px;position:relative}
+  .card .big{position:absolute;right:0;top:-.38em;font-size:clamp(96px,14vw,220px);font-weight:800;line-height:1;letter-spacing:-.06em;
+    color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;z-index:0}
+  .frame{position:relative;z-index:1;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);overflow:hidden;
+    transform-style:preserve-3d;will-change:transform;transition:border-color .3s,box-shadow .3s;text-decoration:none;display:block}
+  .card:hover .frame{border-color:var(--accent);box-shadow:0 30px 80px -30px rgba(255,107,53,.45)}
+  .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg-3)}
+  .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .bar span{margin-left:12px;font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shot{aspect-ratio:16/10;overflow:hidden;position:relative}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .shot img{transform:scale(1.04)}
+  .missing{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;font-family:var(--mono);font-size:13px;color:var(--dim);
+    background:repeating-linear-gradient(-45deg,var(--bg-2) 0 14px,var(--bg) 14px 28px)}
+  .missing b{color:var(--cream);font-weight:500}
+  .info{position:relative;z-index:1;display:grid;gap:18px;align-content:start}
+  .info .label b{color:var(--accent);font-weight:500}
+  .info h3{font-size:clamp(28px,3.2vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1}
+  .info .what{color:var(--muted);max-width:520px}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+  .flow span{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg-2)}
+  .flow span:last-child{border-color:var(--accent);color:var(--accent)}
+  .flow i{font-style:normal;color:var(--dim)}
+  .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:14px;padding-top:16px;border-top:1px solid var(--line)}
+  .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+  .gh{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--cream);
+    border-bottom:1px solid var(--accent);padding-bottom:3px;width:max-content;transition:color .2s}
+  .gh:hover{color:var(--accent)}
+
+  /* Desktop: horizontal pinned gallery (class added by JS only when motion is allowed) */
+  .work.horizontal{height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
+  .work.horizontal .work-head{margin-bottom:32px;width:100%}
+  .work.horizontal .track{display:flex;gap:6vw;width:max-content;max-width:none;margin:0;padding:0 var(--gutter)}
+  .work.horizontal .card{width:min(84vw,1180px);grid-template-columns:1.45fr 1fr;align-items:center;gap:48px}
+  .work.horizontal .shot{aspect-ratio:16/10;max-height:58svh;width:100%}
+  .work.horizontal .card .big{top:auto;bottom:-.2em;right:-.05em}
+
+  /* ---------- About ---------- */
+  .about{background:var(--bg);padding:clamp(96px,12vw,160px) 0 clamp(64px,8vw,96px);border-top:1px solid var(--line)}
+  .statement{font-size:clamp(28px,4.4vw,64px);font-weight:600;line-height:1.08;letter-spacing:-.035em;max-width:20ch}
+  .statement .hl{color:var(--accent)}
+  .about .note{margin-top:20px;font-size:14px;color:var(--dim)}
+  .marquee{margin-top:clamp(64px,8vw,104px);display:grid;gap:12px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+  .row{display:flex;width:max-content;gap:0}
+  .row span{font-size:clamp(28px,4vw,56px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;padding:0 .5em;display:flex;align-items:center;gap:.5em}
+  .row span::after{content:"";width:.28em;height:.28em;border-radius:50%;background:var(--accent);display:inline-block}
+  .row.alt span{color:transparent;-webkit-text-stroke:1px var(--muted)}
+  .row.alt span::after{background:var(--muted)}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--bg);padding:clamp(96px,12vw,160px) 0 clamp(48px,6vw,80px);position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(255,107,53,.28),transparent 70%);pointer-events:none}
+  .contact h2{font-size:clamp(56px,12vw,200px);font-weight:800;letter-spacing:-.055em;line-height:.86;position:relative}
+  .contact h2 em{font-style:normal;color:var(--accent)}
+  .contact-grid{position:relative;margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .contact .lead{font-size:clamp(18px,1.8vw,22px);color:var(--muted);max-width:440px;margin-bottom:28px}
+  .clist{list-style:none;border-top:1px solid var(--line)}
+  .clist li{border-bottom:1px solid var(--line)}
+  .clist a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;text-decoration:none;transition:color .2s,padding .3s}
+  .clist a:hover{color:var(--accent);padding-left:8px}
+  .clist .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .clist .v{font-weight:600;text-align:right;word-break:break-word}
+  footer{background:var(--bg);border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  footer a{text-decoration:none}
+
+  /* ---------- Responsive ---------- */
+  @media (min-width:900px){
+    .card{grid-template-columns:1.45fr 1fr;align-items:center;gap:48px}
+  }
+  @media (max-width:899px){
+    .hero-foot{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .work-head{flex-direction:column;align-items:start;gap:8px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .nav ul{gap:18px}
+    .nav .hide-sm{display:none}
+    .ctas .btn{flex:1;justify-content:center;padding:15px 18px}
+    .map{align-items:flex-start;padding-top:22svh}
+    .tag{font-size:11px;padding:5px 8px}
+    .shot{aspect-ratio:4/3}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cloud" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="tag" data-i="0"><b>01</b>Document QA</div>
+<div class="tag" data-i="1"><b>02</b>Smart Library</div>
+<div class="tag" data-i="2"><b>03</b>Marketplace</div>
+<div class="tag" data-i="3"><b>04</b>Hospital</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>dhruvil desai</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="top">
+        <p class="label h-in">Ahmedabad, India</p>
+        <p class="label h-in">Open to <em class="ph">[freelance / full-time / remote]</em></p>
+      </div>
+      <h1 id="name"><span class="line1">Dhruvil</span><span class="line2">Desai<em>.</em></span></h1>
+      <div class="hero-foot">
+        <div class="h-in">
+          <p class="role">Full-stack developer <span>— Python &amp; JavaScript</span></p>
+          <p class="line"><em class="ph">[One line about you, in your own words]</em></p>
+        </div>
+        <div class="ctas h-in">
+          <a class="btn solid magnetic" href="#work">See my work <span class="arr">→</span></a>
+          <a class="btn ghost magnetic" href="#contact">Contact me <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="caption h-in">Each dot is a chunk of text in vector space — the idea behind my document QA system.</p>
+    </div>
+  </section>
+
+  <!-- ===== Map: cloud splits into 4 clusters ===== -->
+  <section class="map" id="map">
+    <div class="wrap">
+      <h2>Four projects<em>.</em></h2>
+      <p>Each one a working full-stack app — front end, API and database, built end to end.</p>
+    </div>
+  </section>
+
+  <!-- ===== Work ===== -->
+  <section class="work" id="work">
+    <div class="wrap work-head">
+      <h2>Selected work</h2>
+      <p class="counter"><b id="cur">01</b> / 04 — source on GitHub</p>
+    </div>
+
+    <div class="track" id="track">
+
+      <article class="card">
+        <span class="big" aria-hidden="true">01</span>
+        <a class="frame tilt" href="https://github.com/2004dhruvil/multi-qa-system" target="_blank" rel="noopener" aria-label="Multi-Document QA System on GitHub">
+          <div class="bar"><i></i><i></i><i></i><span>multi-qa-system</span></div>
+          <div class="shot"><img src="images/multi-qa-system.png" alt="Screenshot of the Multi-Document QA System" loading="lazy" data-file="images/multi-qa-system.png"></div>
+        </a>
+        <div class="info">
+          <p class="label"><b>01</b> — AI · RAG</p>
+          <h3>Multi-Document QA System</h3>
+          <p class="what">Upload several PDFs, ask questions answered only from what's inside them, and turn them into multiple-choice quizzes.</p>
+          <div class="flow"><span>PDF upload</span><i>→</i><span>Chunk + embed</span><i>→</i><span>FAISS search</span><i>→</i><span>Gemini answer</span></div>
+          <dl class="facts">
+            <dt>Stack</dt><dd>React, Vite, Tailwind, FastAPI, FAISS, SentenceTransformers, Gemini, MongoDB, JWT</dd>
+          </dl>
+          <a class="gh" href="https://github.com/2004dhruvil/multi-qa-system" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="big" aria-hidden="true">02</span>
+        <a class="frame tilt" href="https://github.com/2004dhruvil/Smart-Library-Management-System" target="_blank" rel="noopener" aria-label="Smart Library Management System on GitHub">
+          <div class="bar"><i></i><i></i><i></i><span>smart-library-management-system</span></div>
+          <div class="shot"><img src="images/smart-library.png" alt="Screenshot of the Smart Library Management System" loading="lazy" data-file="images/smart-library.png"></div>
+        </a>
+        <div class="info">
+          <p class="label"><b>02</b> — Management system</p>
+          <h3>Smart Library Management</h3>
+          <p class="what">Runs a library's books, members, issues, reservations and fines, with due-date email reminders and reports.</p>
+          <div class="flow"><span>Issue book</span><i>→</i><span>Scheduled check</span><i>→</i><span>Fine calculated</span><i>→</i><span>Email reminder</span></div>
+          <dl class="facts">
+            <dt>Stack</dt><dd>React, Vite, Tailwind, FastAPI, MongoDB, Robot Framework tests</dd>
+          </dl>
+          <a class="gh" href="https://github.com/2004dhruvil/Smart-Library-Management-System" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="big" aria-hidden="true">03</span>
+        <a class="frame tilt" href="https://github.com/2004dhruvil/-olx-angularjs-fullstack" target="_blank" rel="noopener" aria-label="Classifieds Marketplace on GitHub">
+          <div class="bar"><i></i><i></i><i></i><span>olx-angularjs-fullstack</span></div>
+          <div class="shot"><img src="images/classifieds-marketplace.png" alt="Screenshot of the classifieds marketplace" loading="lazy" data-file="images/classifieds-marketplace.png"></div>
+        </a>
+        <div class="info">
+          <p class="label"><b>03</b> — Real-time marketplace</p>
+          <h3>Classifieds Marketplace</h3>
+          <p class="what">An OLX-style buy-and-sell site with live buyer–seller chat, order tracking and PDF receipts.</p>
+          <div class="flow"><span>List product</span><i>→</i><span>Live chat</span><i>→</i><span>Order</span><i>→</i><span>PDF receipt</span></div>
+          <dl class="facts">
+            <dt>Stack</dt><dd>AngularJS, Bootstrap 5, Node.js, Express, MongoDB, Socket.io, PDFKit, Nodemailer</dd>
+          </dl>
+          <a class="gh" href="https://github.com/2004dhruvil/-olx-angularjs-fullstack" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="big" aria-hidden="true">04</span>
+        <a class="frame tilt" href="https://github.com/2004dhruvil/Hospital-Management" target="_blank" rel="noopener" aria-label="Hospital Management System on GitHub">
+          <div class="bar"><i></i><i></i><i></i><span>hospital-management</span></div>
+          <div class="shot"><img src="images/hospital-management.png" alt="Screenshot of the Hospital Management System" loading="lazy" data-file="images/hospital-management.png"></div>
+        </a>
+        <div class="info">
+          <p class="label"><b>04</b> — Django web app</p>
+          <h3>Hospital Management System</h3>
+          <p class="what">Patients book appointments; doctors set their availability and accept, reject or complete each one.</p>
+          <div class="flow"><span>Patient books</span><i>→</i><span>Doctor accepts</span><i>→</i><span>Visit completed</span></div>
+          <dl class="facts">
+            <dt>Stack</dt><dd>Python, Django, SQLite, Bootstrap, HTML, CSS</dd>
+          </dl>
+          <a class="gh" href="https://github.com/2004dhruvil/Hospital-Management" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:28px">About</p>
+      <p class="statement" id="statement">I build full-stack web apps from the database up — Python on the server, React or AngularJS in the browser, MongoDB or SQLite underneath. Lately: an AI that answers <span class="hl">only from your own documents.</span></p>
+      <p class="note"><em class="ph">[Rewrite this in your own words if you like]</em></p>
+    </div>
+    <div class="marquee" aria-label="Skills">
+      <div class="row" id="row1">
+        <span>Python</span><span>FastAPI</span><span>Django</span><span>React</span><span>AngularJS</span><span>Node.js &amp; Express</span>
+        <span>Python</span><span>FastAPI</span><span>Django</span><span>React</span><span>AngularJS</span><span>Node.js &amp; Express</span>
+      </div>
+      <div class="row alt" id="row2">
+        <span>MongoDB</span><span>SQLite</span><span>FAISS + Gemini RAG</span><span>Socket.io</span><span>Tailwind CSS</span><span>Robot Framework</span>
+        <span>MongoDB</span><span>SQLite</span><span>FAISS + Gemini RAG</span><span>Socket.io</span><span>Tailwind CSS</span><span>Robot Framework</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:24px">Contact</p>
+      <h2 id="talk">Let's build<br>something<em>.</em></h2>
+      <div class="contact-grid">
+        <div>
+          <p class="lead">Have a project, a role or a question? Send a WhatsApp message or an email.</p>
+          <div class="ctas">
+            <!-- Replace 91XXXXXXXXXX with your number: country code + number, no + or spaces -->
+            <a class="btn solid magnetic" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp me <span class="arr">→</span></a>
+            <a class="btn ghost magnetic" href="mailto:you@example.com">Send an email <span class="arr">→</span></a>
+          </div>
+        </div>
+        <ul class="clist">
+          <li><a href="mailto:you@example.com"><span class="k">Email</span><span class="v"><em class="ph">[your email]</em></span></a></li>
+          <li><a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v"><em class="ph">[your number]</em></span></a></li>
+          <li><a href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v"><em class="ph">[your LinkedIn]</em></span></a></li>
+          <li><a href="https://github.com/2004dhruvil" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">2004dhruvil ↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Dhruvil Desai · Ahmedabad</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function () {
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Missing screenshot -> show which file to add instead of a broken image.
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    function swap() {
+      var box = document.createElement('div');
+      box.className = 'missing';
+      box.innerHTML = '<b>Add screenshot</b><span>' + img.dataset.file + '</span>';
+      img.replaceWith(box);
+    }
+    if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap);
+  });
+
+  var hasGsap = !!(window.gsap && window.ScrollTrigger);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= 3D point cloud ================= */
+  var state = { a: reduce ? 1 : 0, b: 0 };   // a: scatter -> sphere, b: sphere -> 4 clusters
+  var cloud = null;
+
+  (function initCloud() {
+    var canvas = document.getElementById('cloud');
+    if (!window.THREE) { canvas.remove(); return; }
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
+    catch (e) { canvas.remove(); return; }
+
+    var mobile = window.innerWidth < 700;
+    var N = mobile ? 1500 : 2600;
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+    camera.position.z = 9;
+    var group = new THREE.Group();
+    scene.add(group);
+
+    function gauss() { return Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(2 * Math.PI * Math.random()); }
+
+    var scatter = new Float32Array(N * 3), sphere = new Float32Array(N * 3), clusters = new Float32Array(N * 3);
+    var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    var cream = new THREE.Color('#F2EDE3'), orange = new THREE.Color('#FF6B35'), dimc = new THREE.Color('#7A7468');
+    var centers = [];
+    function setCenters() {
+      var a = window.innerWidth / window.innerHeight;
+      var hw = Math.tan(25 * Math.PI / 180) * 9 * a;   // half the visible width at depth 0
+      centers = a < 0.9
+        ? [[-hw * .45, -0.2, 0], [hw * .45, -0.9, 0.3], [-hw * .45, -2.4, -0.2], [hw * .45, -3.0, 0]]
+        : [[hw * .2, 1.3, 0.2], [hw * .68, 1.5, -0.3], [hw * .26, -1.7, 0], [hw * .74, -1.3, 0.4]];
+    }
+    setCenters();
+    function buildClusters() {
+      for (var i = 0; i < N; i++) {
+        var c = centers[i % 4], r = mobile ? 0.42 : 0.55;
+        clusters[i * 3] = c[0] + gauss() * r;
+        clusters[i * 3 + 1] = c[1] + gauss() * r;
+        clusters[i * 3 + 2] = c[2] + gauss() * r;
+      }
+    }
+    var R = mobile ? 2.1 : 2.9, golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      scatter[i * 3] = (Math.random() - .5) * 16;
+      scatter[i * 3 + 1] = (Math.random() - .5) * 10;
+      scatter[i * 3 + 2] = (Math.random() - .5) * 8;
+      var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = golden * i, jit = 1 + gauss() * 0.04;
+      sphere[i * 3] = Math.cos(th) * rad * R * jit;
+      sphere[i * 3 + 1] = y * R * jit;
+      sphere[i * 3 + 2] = Math.sin(th) * rad * R * jit;
+      var r = Math.random(), c = r < 0.14 ? orange : (r < 0.55 ? cream : dimc);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    buildClusters();
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+    var sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+    var g = sprite.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(.35, 'rgba(255,255,255,.55)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    var mat = new THREE.PointsMaterial({
+      size: mobile ? 0.085 : 0.075, map: new THREE.CanvasTexture(sprite), vertexColors: true,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+    });
+    group.add(new THREE.Points(geo, mat));
+
+    var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+    var v = new THREE.Vector3();
+    var mouse = { x: 0, y: 0 }, rot = { x: 0, y: 0 };
+    window.addEventListener('pointermove', function (e) {
+      mouse.x = e.clientX / window.innerWidth - .5;
+      mouse.y = e.clientY / window.innerHeight - .5;
+    });
+
+    function resize() {
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      setCenters(); buildClusters();
+    }
+    window.addEventListener('resize', resize); resize();
+
+    var active = true, t0 = performance.now();
+    function frame(now) {
+      if (active && !document.hidden) {
+        var a = state.a, b = state.b, t = (now - t0) / 1000;
+        for (var i = 0; i < N * 3; i++) {
+          var p = scatter[i] + (sphere[i] - scatter[i]) * a;
+          pos[i] = p + (clusters[i] - p) * b;
+        }
+        geo.attributes.position.needsUpdate = true;
+        // spin while it's a sphere, settle while clusters show
+        var spin = reduce ? 0 : (1 - b) * 0.12;
+        group.rotation.y += spin * 0.016;
+        rot.x += (mouse.y * 0.35 - rot.x) * 0.05;
+        rot.y += (mouse.x * 0.5 - rot.y) * 0.05;
+        group.rotation.x = rot.x * (1 - b * .7);
+        scene.rotation.y = rot.y * (1 - b * .7);
+        if (b > 0.01) group.rotation.y += (Math.round(group.rotation.y / (Math.PI * 2)) * Math.PI * 2 - group.rotation.y) * 0.08 * b;
+        group.position.y = Math.sin(t * .6) * 0.08;
+        renderer.render(scene, camera);
+
+        // labels follow cluster centres
+        group.updateMatrixWorld(); scene.updateMatrixWorld();
+        tags.forEach(function (el, k) {
+          var c = centers[k];
+          v.set(c[0], c[1] + 0.95, c[2]).applyMatrix4(group.matrixWorld).project(camera);
+          el.style.left = ((v.x + 1) / 2 * window.innerWidth) + 'px';
+          el.style.top = ((1 - v.y) / 2 * window.innerHeight) + 'px';
+          el.style.opacity = Math.max(0, (b - 0.6) / 0.4);
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    cloud = { setActive: function (on) { active = on; canvas.style.visibility = on ? 'visible' : 'hidden'; if (!on) tags.forEach(function (el) { el.style.opacity = 0; }); } };
+  })();
+
+  /* ================= Motion (GSAP) ================= */
+  var nav = document.getElementById('nav');
+  if (!hasGsap) {
+    window.addEventListener('scroll', function () { nav.classList.toggle('solid', window.scrollY > 40); });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+
+  ScrollTrigger.create({ start: 40, end: 'max', onToggle: function (s) { nav.classList.toggle('solid', s.isActive); } });
+
+  var mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', function () {
+    // Intro: dots gather into a sphere, name rises in letter by letter
+    gsap.to(state, { a: 1, duration: 2.6, ease: 'expo.inOut', delay: .1 });
+    if (window.SplitText) {
+      var split = SplitText.create('#name', { type: 'chars', mask: 'chars' });
+      gsap.from(split.chars, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: .04, delay: .35 });
+    }
+    gsap.from('.h-in', { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .9 });
+
+    // Map: sphere splits into four clusters while the section is pinned
+    gsap.timeline({ scrollTrigger: { trigger: '#map', start: 'top top', end: '+=120%', pin: true, scrub: 1 } })
+      .to(state, { b: 1, ease: 'power2.inOut', duration: 1 })
+      .from('#map h2, #map p', { y: 40, autoAlpha: 0, stagger: .1, duration: .4 }, 0.1);
+
+    // About: words light up as you read
+    if (window.SplitText) {
+      var words = SplitText.create('#statement', { type: 'words' }).words;
+      gsap.fromTo(words, { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none',
+        scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+      var talk = SplitText.create('#talk', { type: 'chars', mask: 'chars' });
+      gsap.from(talk.chars, { yPercent: 110, stagger: .025, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#talk', start: 'top 80%' } });
+    }
+
+    // Skills marquee
+    gsap.to('#row1', { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
+    gsap.fromTo('#row2', { xPercent: -50 }, { xPercent: 0, duration: 44, ease: 'none', repeat: -1 });
+
+    gsap.from('.clist li, .contact .lead, .contact .ctas', { y: 24, autoAlpha: 0, stagger: .06, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '.contact-grid', start: 'top 85%' } });
+  });
+
+  // Desktop: pinned horizontal gallery
+  mm.add('(min-width: 1000px) and (prefers-reduced-motion: no-preference)', function () {
+    var work = document.getElementById('work'), track = document.getElementById('track'), cur = document.getElementById('cur');
+    work.classList.add('horizontal');
+    var dist = function () { return track.scrollWidth - window.innerWidth; };
+    var tween = gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
+      scrollTrigger: { trigger: work, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true,
+        onUpdate: function (s) { cur.textContent = '0' + (Math.min(3, Math.round(s.progress * 3)) + 1); } } });
+    gsap.utils.toArray('.card').forEach(function (card) {
+      gsap.from(card.querySelectorAll('.flow > *'), { autoAlpha: 0, x: -12, stagger: .07, duration: .5, ease: 'power3.out',
+        scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 65%' } });
+      gsap.from(card.querySelector('.big'), { xPercent: 30, ease: 'none',
+        scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
+    });
+    return function () { work.classList.remove('horizontal'); gsap.set(track, { clearProps: 'x' }); };
+  });
+
+  // Mobile / tablet: cards rise in as you scroll
+  mm.add('(max-width: 999px) and (prefers-reduced-motion: no-preference)', function () {
+    gsap.utils.toArray('.card').forEach(function (card) {
+      gsap.from(card.children, { y: 40, autoAlpha: 0, stagger: .1, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 85%' } });
+    });
+  });
+
+  // Fine pointer only: magnetic buttons + tilt on project screenshots
+  mm.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', function () {
+    document.querySelectorAll('.magnetic').forEach(function (el) {
+      var xTo = gsap.quickTo(el, 'x', { duration: .4, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: .4, ease: 'power3' });
+      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .3); yTo((e.clientY - r.top - r.height / 2) * .4); });
+      el.addEventListener('pointerleave', function () { gsap.to(el, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }); });
+    });
+    document.querySelectorAll('.tilt').forEach(function (el) {
+      gsap.set(el, { transformPerspective: 1200 });
+      var rx = gsap.quickTo(el, 'rotationX', { duration: .5, ease: 'power3' }), ry = gsap.quickTo(el, 'rotationY', { duration: .5, ease: 'power3' });
+      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 6); });
+      el.addEventListener('pointerleave', function () { rx(0); ry(0); });
+    });
+  });
+
+  // Reduced motion: show clusters statically in the map section
+  mm.add('(prefers-reduced-motion: reduce)', function () { state.a = 1; state.b = 0; });
+
+  // Stop rendering the cloud once the work section covers it (created after the pins so positions include pin spacing).
+  if (cloud) ScrollTrigger.create({ trigger: '#work', start: 'top top', refreshPriority: -1,
+    onEnter: function () { cloud.setActive(false); }, onLeaveBack: function () { cloud.setActive(true); } });
+
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
